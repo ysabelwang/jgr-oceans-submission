@@ -7,8 +7,8 @@ load('../matFiles/wcr_ellipse.mat')
 load('leo_file.mat')
 load('../matFiles/wcr01_38.mat')
 load('../matFiles/wcr02_38.mat')
-load('wcr01_rg_file.mat')
-load('wcr02_rg_file.mat')
+load('../matFiles/wcr01_all.mat')
+load('../matFiles/wcr02_all.mat')
 load('wcr01_300_file.mat');
 load('wcr01_300_underway_file.mat');
 load('wcr02_300_file.mat');
@@ -331,8 +331,8 @@ exportgraphics(h,strcat(figname,'.png'), ...
     Padding=0,Resolution=300)
 
 %% Find max vel
-load('wcr01_rg_file.mat')
-load('wcr02_rg_file.mat')
+load('../matFiles/wcr01_all.mat')
+load('../matFiles/wcr02_all.mat')
 clc
 wcr = wcr01_rg; % change
 z = repmat(wcr.depth',[1,length(wcr.vprime)]);
