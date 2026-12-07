@@ -1,15 +1,14 @@
 clear; close all; clc
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper')
 %% Load data
 
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt_2023.mat')
+load('adt_2023_file.mat')
 
 [lon_min,lon_max] = deal(-75,-55);
 [lat_min,lat_max] = deal(37.5,43);
 adt.times_str     = datestr(adt.time,'YYYY-mm-DD');
 
 %% Calculate GS mean path and std
-load('/Users/ywang/Documents/research/adcp_wcr/surface/gs_2023.mat');
+load('gulf_stream_2023_file.mat');
 % data_GS = NaN([length(adt.time),length(adt.lon)]);
 % for tind = 1:length(adt.time)
 %     [cc,~] = contour(adt.lon,adt.lat,adt.data(:,:,tind)',...
@@ -35,7 +34,7 @@ load('/Users/ywang/Documents/research/adcp_wcr/surface/gs_2023.mat');
 % yy_fill = [gs_mean-gs_std fliplr(gs_mean+gs_std) gs_mean(1)-gs_std(1)];
 
 %% Load bathy
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_05_Sep_2023_ab4a297eb6e0/gebco_2023_USNE.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2023_file.nc');
 %% Plot of WCR track with time in color scatter
 
 % figure(1); clf(1);
@@ -74,7 +73,7 @@ xticks([-75:2:-55])
 view(2)
 ax2 = axes;
 
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/trajectories_2023')
+cd('trajectories_folder')   % folder holding the ring trajectory .nc files
 filesInDir = dir;
 filesInDir(1:2,:) = [];
 files = {};
@@ -148,4 +147,4 @@ cb2 = colorbar(ax2,'Position',[.88 .2 .02 .6], ...
                'FontSize',14);
 ylabel(cb2,'Month in 2023','FontSize',14);
 
-% saveas(fig,'/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/fig_map_wcr_2023.png');
+% saveas(fig,'fig_map_wcr_2023.png');

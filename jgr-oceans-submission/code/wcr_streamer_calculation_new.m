@@ -1,11 +1,10 @@
 %% Plot everything
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_sst.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/mask_200_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/mask_1000_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/isobath.mat')
+load('wcr_sst_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('leo_file.mat')
+load('mask_200_file.mat')
+load('mask_1000_file.mat')
+load('isobath_file.mat')
 
 shelf_mask = mask_1000;
 
@@ -21,7 +20,7 @@ sst_leo.lat = flipud(sst_leo.lat);
 sst_leo.data = fliplr(sst_leo.data);
 
 %% Find the lat locations of the isobath to mark where to start the box
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_05_Sep_2023_ab4a297eb6e0/gebco_2023_USNE.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2023_file.nc');
 
 [idx_lon_min,~] = find_min_val_1d(bathy_lon,min(sst_leo.lon(1)));
 [idx_lon_max,~] = find_min_val_1d(bathy_lon,max(sst_leo.lon(end)));
@@ -344,7 +343,7 @@ for tind = 10:length(sst_leo.time)
     set(gca,'FontSize',12)
 
     title(sst_leo.times_str(tind,:),'FontSize',15);
-    saveas(h,strcat('/Users/ywang/Documents/research/adcp_wcr/surface/figs_streamer_tracking_delete/fig_streamer_',erase(sst_leo.times_str(tind,:),'-'),'.png'));
+    saveas(h,strcat('fig_streamer_',erase(sst_leo.times_str(tind,:),'-'),'.png'));
 end
 
 %% Plot the streamer method

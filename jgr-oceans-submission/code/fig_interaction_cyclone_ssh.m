@@ -10,11 +10,11 @@ plot_titles  = 1; % if you want titles on the top row
 [lat_min,lat_max] = deal(37.5,41.5);
 
 %%
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
+load('adt_file.mat');
+load('../matFiles/wcr_ellipse.mat')
+load('leo_file.mat')
 
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_28_Oct_2025_aee2a89251bf/gebco_2025_n52.0_s30.0_w-80.0_e-50.0.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2025_file.nc');
 [idx_lon_min,~] = find_min_val_1d(bathy_lon,min(sst_leo.lon));
 [idx_lon_max,~] = find_min_val_1d(bathy_lon,max(sst_leo.lon));
 [idx_lat_min,~] = find_min_val_1d(bathy_lat,min(sst_leo.lat));

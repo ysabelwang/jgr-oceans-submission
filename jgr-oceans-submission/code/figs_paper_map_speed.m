@@ -1,11 +1,11 @@
 % clear; close all; clc;
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_geostrophy_minorax.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_geostrophy_majorax.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_coords.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_sst.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/isobath.mat');
+load('geostrophy_minorax_file.mat');
+load('geostrophy_majorax_file.mat');
+load('../matFiles/wcr_ellipse.mat');
+load('wcr_coords_file.mat');
+load('wcr_sst_file.mat');
+load('adt_file.mat');
+load('isobath_file.mat');
 
 ind_start = 44;
 ind_end   = 217;
@@ -51,7 +51,7 @@ yy_fill = [gs_mean-gs_std fliplr(gs_mean+gs_std) gs_mean(1)-gs_std(1)];
 
 
 %% Load bathy
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_05_Sep_2023_ab4a297eb6e0/gebco_2023_USNE.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2023_file.nc');
 [idx_lon_min,~] = find_min_val_1d(bathy_lon,min(sst.lon));
 [idx_lon_max,~] = find_min_val_1d(bathy_lon,max(sst.lon));
 [idx_lat_min,~] = find_min_val_1d(bathy_lat,min(sst.lat));
@@ -177,4 +177,4 @@ cb2 = colorbar(ax2,'Position',[.88 .2 .02 .6], ...
                'FontSize',14);
 ylabel(cb2,'Month in 2023','FontSize',14);
 
-saveas(fig,'/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/fig_map_age.png');
+saveas(fig,'fig_map_age.png');

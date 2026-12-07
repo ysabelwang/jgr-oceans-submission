@@ -1,9 +1,9 @@
 % clear; close all; clc
-dir = '/Users/ywang/Documents/research/streamers/roms/';
-fileName = [dir 'case48_total_volume.mat'];
+dir = '';
+fileName = [dir 'model_transport_file.mat'];
 load(fileName)
 
-figname = '/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/fig_model_transport';
+figname = 'fig_model_transport';
 % total_transport.line1 = [[0 0] ; (total_flux.line1(2:end,:)-total_flux.line1(1:end-1,:))]/(12*60);
 % total_transport.line2 = [[0 0] ; (total_flux.line2(2:end,:)-total_flux.line2(1:end-1,:))]/(12*60);
 % total_transport.line3 = [[0 0] ; (total_flux.line3(2:end,:)-total_flux.line3(1:end-1,:))]/(12*60);

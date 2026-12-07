@@ -1,10 +1,10 @@
 % clear; close all; clc;
 %%
 
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_streamer.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/isobath.mat')
+load('../matFiles/wcr_streamer.mat')
+load('leo_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('isobath_file.mat')
 
 
 %% Streamer timeseries

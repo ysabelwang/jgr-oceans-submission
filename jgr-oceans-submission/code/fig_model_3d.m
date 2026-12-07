@@ -1,28 +1,28 @@
 %%
 clear; close all; clc;
 %% Load data
-dirName     = '/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/';
-fileName    = 'sbfront_grd.mat';
+dirName     = '';
+fileName    = 'model_grd_file.mat';
 load([dirName fileName]);
 %%
-dirName = '/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/';
-load([dirName 'sbfront_grd.mat']);
-fileName    = 'sbfront_his_delrho100_case48.mat';
+dirName = '';
+load([dirName 'model_grd_file.mat']);
+fileName    = 'model_his_delrho100_file.mat';
 load([dirName fileName])
 sbfront100  = data;
 clear data;
-fileName    = 'sbfront_his_delrho50_case48.mat';
+fileName    = 'model_his_delrho50_file.mat';
 load([dirName fileName])
 sbfront050  = data;
 clear data;
 
 %%% Save the WCR dye into the original structs
-fileName    = 'sbfront_his_delrho100_case48_dye_wcr.mat';
+fileName    = 'model_dye_wcr_delrho100_file.mat';
 load([dirName fileName])
 sbfront100.dye_wcr = data.dye_wcr;
 clear data;
 %% 
-grdfile     = '/Users/ywang/Documents/research/roms/make_nc/sbfront_3d_grid_i4.nc'; 
+grdfile     = 'roms_grid_file.nc'; 
 ng          = roms_get_grid(grdfile);
 z_r         = grd.z_r;
 z_w         = grd.z_w;

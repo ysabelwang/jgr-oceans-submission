@@ -1,26 +1,26 @@
 clear; close all; clc;
 %%
-data_dir = '/Users/ywang/Documents/research/streamers/chl/';
+data_dir = '';
 
-ncName  = [data_dir 'occci_subset_2023.nc'];
+ncName  = [data_dir 'chl_file.nc'];
 chl         = struct;
 chl.lon     = nc_varget(ncName,'lon');
 chl.lat     = nc_varget(ncName,'lat');
 chl.time    = datetime(1970,1,1,0,0,0) + days(nc_varget(ncName,'time'));
 chl.data    = (nc_varget(ncName,'chlor_a'));
 
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat')
+load('leo_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('adt_file.mat')
 
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_28_Oct_2025_aee2a89251bf/gebco_2025_n52.0_s30.0_w-80.0_e-50.0.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2025_file.nc');
 [idx_lon_min,~] = find_min_val_1d(bathy_lon,min(sst_leo.lon));
 [idx_lon_max,~] = find_min_val_1d(bathy_lon,max(sst_leo.lon));
 [idx_lat_min,~] = find_min_val_1d(bathy_lat,min(sst_leo.lat));
 [idx_lat_max,~] = find_min_val_1d(bathy_lat,max(sst_leo.lat));
 
 %% Figure of WCR in 4 panels: bathy, ssh, sst, chla
-figname = '/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/fig_wcr_ssh_sst_chl';
+figname = 'fig_wcr_ssh_sst_chl';
 date_to_plot = datetime(2023,07,12);
 [lon_min,lon_max] = deal(-74,-64);
 [lat_min,lat_max] = deal(37,42);

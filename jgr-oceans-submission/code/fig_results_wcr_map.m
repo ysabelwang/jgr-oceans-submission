@@ -1,17 +1,16 @@
 clear; close all; clc
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper')
 %% Load data
 
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt_2023.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat');
+load('adt_2023_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('adt_file.mat');
 [lon_min,lon_max] = deal(-72.5,-64.5);
 [lat_min,lat_max] = deal(37.5,41);
 adt.times_str     = datestr(adt.time,'YYYY-mm-DD');
 
 figname = 'fig_wcr_map_age';
 %% Calculate GS mean path and std
-% load('/Users/ywang/Documents/research/adcp_wcr/surface/gs_2023.mat');
+% load('gulf_stream_2023_file.mat');
 data_GS = NaN([length(adt.time),length(adt.lon)]);
 for tind = 1:length(adt.time)
     [cc,~] = contour(adt.lon,adt.lat,adt.data(:,:,tind)',...
@@ -39,7 +38,7 @@ xx_patch = [adt.lon(idx_gs_mean)' fliplr(adt.lon(idx_gs_mean)')];
 yy_patch = [gs_mean+gs_std fliplr(gs_mean-gs_std)];
 
 %% Load bathy
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_05_Sep_2023_ab4a297eb6e0/gebco_2023_USNE.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2023_file.nc');
 bathy_ticks = ([-7000:1000:0]);
 %% Plot of WCR track with time in color scatter
 
@@ -168,4 +167,4 @@ clabel(c2000,h2000,'FontSize',12,'Color','k','FontName','Arial','LabelSpacing',1
 exportgraphics(h,strcat(figname,'.png'), ...
        Padding=0,Resolution=300)
 
-% saveas(fig,'/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper/fig_map_wcr_2023.png');
+% saveas(fig,'fig_map_wcr_2023.png');

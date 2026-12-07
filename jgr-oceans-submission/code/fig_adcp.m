@@ -1,9 +1,9 @@
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_38/wcr01_38.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_38/wcr02_38.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_38/wcr01_38_underway.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_38/wcr02_38_underway.mat')
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr01_rg.mat')
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr02_rg.mat')
+load('../matFiles/wcr01_38.mat')
+load('../matFiles/wcr02_38.mat')
+load('../matFiles/wcr01_38_underway.mat')
+load('../matFiles/wcr02_38_underway.mat')
+load('wcr01_rg_file.mat')
+load('wcr02_rg_file.mat')
 figname = 'fig_interaction_cyclone_adcp';
 wcr01_rg.vprime = wcr01_rg.vprime';
 wcr02_rg.vprime = wcr02_rg.vprime';

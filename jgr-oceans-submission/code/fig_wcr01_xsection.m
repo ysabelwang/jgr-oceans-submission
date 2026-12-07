@@ -1,11 +1,10 @@
 % Plot the x-section of the WCR from the 300kHz ADCP
 clear; close all; clc;
 %% Load
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_300/wcr01_300.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_300/wcr01_300_underway.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_300/wcr02_300.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_300/wcr02_300_underway.mat');
+load('wcr01_300_file.mat');
+load('wcr01_300_underway_file.mat');
+load('wcr02_300_file.mat');
+load('wcr02_300_underway_file.mat');
 %%
 wcr_underway = wcr01_300_underway;
 wcr = wcr01_300;

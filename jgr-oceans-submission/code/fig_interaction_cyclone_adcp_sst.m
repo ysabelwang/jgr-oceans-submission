@@ -1,22 +1,21 @@
 %%
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_sst.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/sst/wcr_0407.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/sst/wcr_0416.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_38/wcr01_38.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_38/wcr02_38.mat')
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr01_rg.mat')
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr02_rg.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_300/wcr01_300.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_300/wcr01_300_underway.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_300/wcr02_300.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_300/wcr02_300_underway.mat');
+load('wcr_sst_file.mat')
+load('sst_0407_file.mat');
+load('sst_0416_file.mat');
+load('adt_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('leo_file.mat')
+load('../matFiles/wcr01_38.mat')
+load('../matFiles/wcr02_38.mat')
+load('wcr01_rg_file.mat')
+load('wcr02_rg_file.mat')
+load('wcr01_300_file.mat');
+load('wcr01_300_underway_file.mat');
+load('wcr02_300_file.mat');
+load('wcr02_300_underway_file.mat');
 
 
-[bathy_lat,bathy_lon,bathy_depth] = get_bathy('/Users/ywang/Documents/research/bathy_gebco/GEBCO_28_Oct_2025_aee2a89251bf/gebco_2025_n52.0_s30.0_w-80.0_e-50.0.nc');
+[bathy_lat,bathy_lon,bathy_depth] = get_bathy('gebco_2025_file.nc');
 wcr01_rg.vprime = wcr01_rg.vprime';
 wcr02_rg.vprime = wcr02_rg.vprime';
 wcr01_rg.uprime = wcr01_rg.uprime';
@@ -332,8 +331,8 @@ exportgraphics(h,strcat(figname,'.png'), ...
     Padding=0,Resolution=300)
 
 %% Find max vel
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr01_rg.mat')
-load('/Users/ywang/Documents/research/reverse_geostrophy/wcr02_rg.mat')
+load('wcr01_rg_file.mat')
+load('wcr02_rg_file.mat')
 clc
 wcr = wcr01_rg; % change
 z = repmat(wcr.depth',[1,length(wcr.vprime)]);

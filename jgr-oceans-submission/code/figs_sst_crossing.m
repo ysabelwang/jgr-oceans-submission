@@ -6,26 +6,22 @@ colors = [[1 0 0];
 
 
 
-cd('/Users/ywang/Documents/research/bathy_gebco/GEBCO_05_Sep_2023_ab4a297eb6e0')
-bathyFileName = 'gebco_2023_USNE.nc';
+bathyFileName = 'gebco_2023_file.nc';
 bathy_lat = double(ncread(bathyFileName,'lat'));
 bathy_lon = double(ncread(bathyFileName,'lon'));
 bathy_depth = double(ncread(bathyFileName,'elevation'));
 %%
-cd('/Users/ywang/Documents/research/adcp_wcr/surface/figures_for_paper')
-% cd('/Users/ywang/Documents/research/adcp_wcr')
-% cd('/Users/ywang/Documents/research/2023_finesst/figures/fig2')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_sst.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/files_raw/ar72a_os38nb_edt_dt.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/sst/wcr_0407.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr01_38/wcr01_38.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/sst/wcr_0416.mat');
-load('/Users/ywang/Documents/research/adcp_wcr/wcr02_38/wcr02_38.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/ssh/ssh_0407.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/ssh/ssh_0417.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_adt.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/wcr_ellipse.mat')
-load('/Users/ywang/Documents/research/adcp_wcr/surface/sst_l3_products/leo/sst_leo.mat')
+load('wcr_sst_file.mat')
+load('adcp_os38nb_file.mat');
+load('sst_0407_file.mat');
+load('../matFiles/wcr01_38.mat')
+load('sst_0416_file.mat');
+load('../matFiles/wcr02_38.mat')
+load('ssh_0407_file.mat')
+load('ssh_0417_file.mat')
+load('adt_file.mat')
+load('../matFiles/wcr_ellipse.mat')
+load('leo_file.mat')
 lon = txy(:,2);
 lat = txy(:,3);
 % [lon_min,lon_max] = deal(floor(min(lon))-0.3,round(max(lon))+0.5);
